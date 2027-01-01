@@ -1,0 +1,135 @@
+---
+title: "Generative AI vector and raster figures"
+subtitle: "Exercise 5"
+---
+
+**Learning outcomes.** By the end of this exercise, you will be able to:
+
+- Make a visual abstract as SVG code and as an AI-generated image.
+- Compare the two methods for accuracy and ease of editing.
+
+<p class="cheat-link"><a href="../cheatsheets/graphics.html">Open the cheat sheet</a></p>
+
+You will hand in one PDF with both versions of your visual abstract and a comparison table.
+
+<details class="deck"><summary>Intro to this exercise <a href="../slides/exercise-5-figures.pdf">pdf ↗</a></summary><iframe src="../slides/exercise-5-figures.pdf" loading="lazy"></iframe></details>
+
+## Exercise
+
+A visual abstract is a single picture that summarises the main findings of a paper. You will make a visual abstract of a research paper with both methods, and then compare the results.
+
+You need a [ChatGPT](https://chatgpt.com) account and a [Canva](https://www.canva.com) account. The free plans of both are enough. [Gemini](https://gemini.google.com) also works for both methods. Claude cannot generate images, but it can do the SVG part.
+
+### Step 1 · Prepare
+
+1. Choose a paper and download the PDF. It is best to use your own paper or a paper from your field.
+2. Search Google Images for "visual abstract". Choose one with a style that would suit your paper, and save a screenshot of it. You will attach this screenshot to both prompts.
+
+### Step 2 · SVG visual abstract
+
+**2-A. Generate the SVG.** In ChatGPT, use the **+** button to attach your paper and the screenshot. Then send this prompt:
+
+```markdown
+Create a rich, accurate, and visually appealing SVG code-based visual abstract in 16:9 format, light mode, of the attached paper.
+Take some design inspiration from the screenshot attached.
+Return the SVG as a downloadable .svg file.
+```
+
+If needed, ask for large changes to the layout, style or content.
+
+Make small changes by hand. Describing small visual changes in words is slow. Each new version can also break parts that were already correct. Use the chat for large changes, and use an editor for the details.
+
+**2-B. Edit in PowerPoint.**
+
+1. Download the SVG.
+
+   ![Download the SVG from ChatGPT](images/chatgpt_download_svg.jpg){width="600"}
+
+2. Drag the SVG file onto a PowerPoint slide.
+3. Right-click the graphic and choose **Convert to Shape**. Then right-click it and choose **Group → Ungroup**. Repeat the ungroup step until nothing is left to ungroup.
+
+   ::: {.panel-tabset}
+   ## Mac
+   ![Convert to Shape (Mac)](images/convert_to_shape_mac.jpg){width="400"}
+
+   ![Group → Ungroup (Mac)](images/ungroup_mac.jpg){width="500"}
+
+   ## Windows
+   ![Convert to Shape (Windows)](images/convert_to_shape_windows.jpg){width="220"}
+
+   ![Group → Ungroup (Windows)](images/ungroup_windows.jpg){width="400"}
+   :::
+
+4. The converted text is often too big. Select everything and click the **decrease font size** button until the text fits.
+
+   ![Decrease font size button](images/decrease_font_size.jpg){width="300"}
+
+5. Fix any elements that broke during the conversion. Check every number and claim against the paper.
+
+### Step 3 · Image-based visual abstract
+
+::: {.callout-important}
+Start a new chat, so that the two methods stay independent.
+:::
+
+**3-A. Generate the image.** Attach the paper and the screenshot again. Click **+ → Create image**, and send this prompt:
+
+![Create image in ChatGPT](images/chatgpt_create_image.jpg){width="600"}
+
+```markdown
+Create a rich, accurate, and visually appealing visual abstract image in 16:9 format, light mode, of the attached paper.
+Take some design inspiration from the screenshot attached.
+```
+
+When you are reasonably happy with the result, open the image and download it.
+
+![Download the image](images/chatgpt_download_image.jpg){width="500"}
+
+**3-B. Make it editable in Canva.**
+
+1. In Canva, click **Home** in the left sidebar. Drag your image into the empty space to upload it.
+
+   ![Canva Home tab](images/canva_home.jpg){width="120"}
+
+2. Open the image, and click **Open in editor** at the top right.
+
+   ![Open in editor](images/open_in_editor.jpg){width="400"}
+
+3. Move the mouse over the image and click **Edit** at the top left.
+
+   ![Canva edit button](images/canva_edit_photo_button.jpg){width="500"}
+
+4. Click **Magic Layers**. Canva splits the image into layers that you can edit, including the text.
+
+   ![Magic Layers](images/magic_layers.jpg){width="500"}
+
+5. Make at least one or two changes. For example, correct a wrong number or label, change a font, or remove an element.
+6. Click **Share → Download** and save the image as a PNG file. You can also download it as a PPTX file, and the layers stay editable in PowerPoint.
+
+### Step 4 · Compare
+
+Make one PowerPoint or Word document. Put both versions in it, and fill in this table.
+
+|                             | Image-based | SVG-based |
+|-----------------------------|-------------|-----------|
+| Quality of the illustration |             |           |
+| Errors and defects          |             |           |
+| Ease of editing             |             |           |
+| Other comments              |             |           |
+
+Add a link to the original paper, and save the document as a PDF.
+
+## Issues and limitations
+
+<details class="deck"><summary>Issues and mitigations <a href="../slides/exercise-5-figures-issues.pdf">pdf ↗</a></summary><iframe src="../slides/exercise-5-figures-issues.pdf" loading="lazy"></iframe></details>
+
+- AI images contain errors. In 2024, a journal retracted a peer-reviewed paper because of an AI-generated figure with nonsense labels and wrong anatomy. Check every label.
+- It is hard to describe visual changes in words, and each new version can break something else. Finish the details in an editor.
+- AI graphics tend to look alike. Start from your own style or from a design made by a person.
+- Image models were trained on the work of artists without their consent. Some audiences and journals object to AI images for this reason.
+- Image models repeat stereotypes from their training data, for example about who a doctor is. Sometimes they overcorrect.
+- Many journals restrict AI-generated images in papers. Check the journal's policy before you submit.
+
+## Submit {#submit}
+
+<div class="submit-box"></div>

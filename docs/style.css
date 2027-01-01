@@ -1,0 +1,79 @@
+/* Snow palette. Two things carry visual weight: slides (icy blue) and exercises (deep alpine blue). */
+:root {
+  --snow: #f2f7fb;      /* page background */
+  --ice: #dceaf5;       /* slide rows */
+  --ice-line: #a9c6de;
+  --alpine: #1d4e79;    /* exercises, headings */
+  --muted: #6b7f92;
+}
+
+body, .navbar { background-color: var(--snow) !important; }
+h1, h2 { color: var(--alpine); }
+h2 { margin-top: 2.5rem; }
+h2 .time { font-weight: 400; color: var(--muted); font-size: .8em; }
+
+/* Slides: folded by default */
+details.deck { margin: .6rem 0; background: var(--ice); border-left: 5px solid var(--ice-line); border-radius: 3px; }
+details.deck summary { padding: .55rem 1rem; cursor: pointer; font-weight: 600; color: #34536f; }
+details.deck summary::before { content: "Slides · "; font-weight: 400; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+details.deck summary a { float: right; font-weight: 400; font-size: .85rem; }
+details.deck iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; }
+
+/* Exercises: one bold row */
+a.ex { display: block; margin: .6rem 0; padding: .85rem 1rem; background: var(--alpine); border-radius: 3px;
+       font-size: 1.1rem; font-weight: 600; color: #fff; text-decoration: none; }
+a.ex::before { content: "Exercise · "; font-weight: 400; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
+a.ex::after { content: " →"; }
+a.ex:hover { background: #163d60; color: #fff; }
+
+/* Setup link: same shape as an exercise row, lighter */
+a.setup { display: block; margin: 1rem 0 0; padding: .85rem 1rem; background: #fff; border: 1px solid var(--ice-line); border-radius: 3px;
+          font-size: 1.05rem; font-weight: 600; color: var(--alpine); text-decoration: none; }
+a.setup::before { content: "Before you arrive · "; font-weight: 400; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+a.setup::after { content: " →"; }
+a.setup:hover { background: var(--ice); }
+
+.aside { color: var(--muted); font-size: .95rem; }
+
+/* Left menu: day sections are always open plain labels, not dropdowns */
+#quarto-sidebar .sidebar-item-toggle { display: none; }
+#quarto-sidebar .sidebar-section.collapse { display: block !important; height: auto !important; }
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container { pointer-events: none; }
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container .menu-text { font-weight: 600; color: var(--alpine); text-transform: uppercase; font-size: .78rem; letter-spacing: .04em; margin-top: .6rem; }
+/* Menu: bold type label in front of each item, and a bar for exercises */
+#quarto-sidebar { counter-reset: ex; }
+#quarto-sidebar a[href*="exercises/"] .menu-text::before { counter-increment: ex; content: "Exercise " counter(ex) " · "; font-weight: 700; color: var(--alpine); }
+#quarto-sidebar a[href*="slides/"] .menu-text::before { content: "Lecture · "; font-weight: 700; color: var(--muted); }
+#quarto-sidebar a[href*="slides/"] .menu-text { color: var(--muted); }
+#quarto-sidebar a[href*="exercises/"] { border-left: 3px solid var(--alpine); padding-left: .45rem !important; }
+#quarto-sidebar a[href*="slides/"] { border-left: 3px solid transparent; padding-left: .45rem !important; }
+#quarto-sidebar a.active .menu-text { color: var(--alpine) !important; font-weight: 600; }
+
+/* Slide pages */
+iframe.deck-full { display: block; width: 100%; height: 60vh; min-height: 374px; border: 1px solid var(--ice-line); border-radius: 3px; background: #fff; }
+.deck-btns { display: flex; gap: .5rem; margin: .4rem 0 1rem; }
+.deck-btns button, .deck-btns a { font-size: .85rem; padding: .25rem .7rem; border: 1px solid var(--ice-line); border-radius: 4px; background: #fff; color: var(--alpine); text-decoration: none; cursor: pointer; }
+.deck-btns button:hover, .deck-btns a:hover { border-color: var(--alpine); }
+.deck-part { font-weight: 600; color: var(--muted); margin: .2rem 0 .3rem; }
+
+/* SNOW OPTION 1: snowflake in the menu title (the ❄ in _quarto.yml sidebar title) */
+#quarto-sidebar .sidebar-title { color: var(--alpine); }
+
+/* SNOW OPTION 2: mountain banner on the home page */
+.snow-banner svg { display: block; width: 100%; height: auto; margin: 1rem 0 1.5rem; }
+
+/* Background: small fixed snow dots on every page except home */
+body { background-image: radial-gradient(circle, #d6e5f1 1px, transparent 1.6px);
+  background-size: 47px 47px; background-attachment: fixed; }
+
+/* Home page: animated falling snow */
+.snowfall { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.snowfall span { position: absolute; top: -10px; border-radius: 50%; background: #c4d9ea; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(105vh); } }
+@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }
+
+/* Submission box (placeholder for the form) */
+.submit-box { min-height: 140px; border: 2px dashed var(--ice-line); border-radius: 4px; background: #fff; margin: 1rem 0 2rem; }
+
+/* Cheat sheet link */
+.cheat-link a { display: inline-block; padding: .3rem .8rem; border: 1px solid var(--alpine); border-radius: 4px; text-decoration: none; font-weight: 600; background: #fff; }

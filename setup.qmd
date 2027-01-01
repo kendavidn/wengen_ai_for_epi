@@ -1,0 +1,37 @@
+---
+title: "Setup: before you arrive"
+---
+
+Setup takes about 45 minutes. Please finish it before the course.
+
+Bring a laptop that you can install software on. If your institution locks your laptop, talk to your IT team before you travel. On site, University of Bern IT staff can help. You can email them at [it.ispm@unibe.ch](mailto:it.ispm@unibe.ch).
+
+## 1. Accounts
+
+You need four accounts.
+
+| Account | What it is for | Cost |
+|---|---|---|
+| An AI chat account: [ChatGPT](https://chatgpt.com), [Claude](https://claude.ai) or [Gemini](https://gemini.google.com). | You use it for the website and graphics exercises. | A paid plan works much better. If you have no paid plan, tell us before the course. |
+| [GitHub](https://github.com/signup) | You use it to publish your website and to work with Git. | It is free. |
+| [Google](https://accounts.google.com) | You use Google Sheets in the extraction exercise. | It is free. |
+| [Canva](https://www.canva.com) | You use it to edit an image in the graphics exercise. | It is free. |
+
+You also need an AI coding agent inside Positron for the data analysis exercise. We will confirm which agent we support before the course.
+
+## 2. R, Positron and Git
+
+1. Install the latest version of R from [cran.r-project.org](https://cran.r-project.org).
+2. Install Positron from [positron.posit.co](https://positron.posit.co/download). Positron is an editor for R and Python made by Posit. It includes Quarto, so you do not need to install Quarto separately.
+3. Install Git.
+   - On a Mac, open the Terminal and run `git --version`. If Git is not installed, macOS will offer to install it.
+   - On Windows, install [Git for Windows](https://git-scm.com/download/win) with the default options.
+4. Open Positron, start an R console, and run this command to install the R packages:
+
+```r
+install.packages(c("tidyverse", "lme4", "broom.mixed", "gt", "ellmer"))
+```
+
+5. Check that everything works. In Positron, create a new Quarto document (`File → New File → Quarto Document`). Add an R chunk with `library(lme4)`, and click **Preview**. You should see an HTML page with no error.
+
+*We will add screenshots of these steps here.*

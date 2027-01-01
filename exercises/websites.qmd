@@ -1,0 +1,257 @@
+---
+title: "Research websites"
+subtitle: "Exercise 1"
+---
+
+**Learning outcomes.** By the end of this exercise, you will be able to:
+
+- Explain why LLMs are well suited to writing single-file HTML pages.
+- Build a personal website or a paper explorer from public material with an LLM.
+- Publish the page with GitHub Pages and check it for errors.
+
+<p class="cheat-link"><a href="../cheatsheets/websites.html">Open the cheat sheet</a></p>
+
+You will hand in the link to your live page and your `index.html` file.
+
+<details class="deck"><summary>Intro to this exercise <a href="../slides/exercise-1-research-websites.pdf">pdf ↗</a></summary><iframe src="../slides/exercise-1-research-websites.pdf" loading="lazy"></iframe></details>
+
+## Exercise: pick one track
+
+- In [Track A](#personal-website), you will build a one-page website about you and your research. The site will use your CV, and its style is based on a design you like. Choose this track if you do not have a website yet.
+- In [Track B](#paper-explorer), you will build an interactive page about one of your published papers. The page can have a summary, charts, a quiz, flashcards and slides. Choose this track if you want to explain a paper to students, collaborators or study participants.
+
+At the end of both tracks, you will [put your page online with GitHub Pages](#publish).
+
+::: {.callout-important}
+## Use public material only
+Use your CV and your published papers. Do not use unpublished manuscripts, participant data, API keys or passwords. Anyone can read a published page.
+:::
+
+## Track A: personal academic website {#personal-website}
+
+You will use an AI chat tool to build a one-page website about you and your research. You will then change its style to match a design you like, and publish it.
+
+If you do not want a public page with your details, you can use a pseudonym. You can also use a sample CV from the internet, such as [this one](https://careercenter.ucdavis.edu/sites/g/files/dgvnsk15461/files/media/documents/AES-Agriculture-and-Plants.pdf).
+
+### 1. Ask the model to build the site
+
+Find a recent version of your CV as a PDF or Word file.
+
+Open [ChatGPT](https://chatgpt.com) or [Gemini](https://gemini.google.com). ChatGPT works best with a paid plan, and the free plan of Gemini is enough. Claude, Copilot and other tools also work, but the screenshots on this page show ChatGPT and Gemini.
+
+If you use Gemini, click **Tools** and select **Canvas** before you type. Gemini then shows a live preview of the page.
+
+![Canvas tool in Gemini](images/canvas_tool_gemini.jpg){width="300"}
+
+Upload your CV and send a prompt like this one:
+
+```markdown
+Build an elegant one-page academic website for me as an epidemiology researcher.
+
+Use my CV, which is attached. The site should have at least these sections:
+
+- About me
+- Research interests
+- Selected publications (with links)
+- Projects (placeholders for now)
+
+Render the HTML in a canvas so I can preview the live page.
+
+Write simply and minimally, and mostly use text that already exists in my CV.
+
+Don't use frameworks.
+
+Don't include my email address, to avoid spam.
+```
+
+### 2. Preview and check
+
+The model replies with HTML and a live preview. If you do not see the page, look for a **Preview** button.
+
+Check every fact on the page. Models fill gaps with invented details. For example, a model may add a degree you do not have, a co-author you never worked with, or a link that does not work. Click every link.
+
+### 3. Restyle it based on an existing design (recommended)
+
+AI models tend to produce the same design every time, and people recognise these designs easily. It is better to start from a design that someone else has made.
+
+1. Go to [themes.gohugo.io](https://themes.gohugo.io/) and choose a theme you like.
+2. Take a screenshot of the large preview image at the top of the theme page.
+
+![Where to take the screenshot on a Hugo theme page](images/hugo_theme_hero.jpg){width="620"}
+
+3. Copy the URL of the theme page. Also copy the box with the licence, the author and other details.
+
+![Author box on a Hugo theme page](images/hugo_theme_author_info.jpg){width="480"}
+
+4. Go back to your chat, upload the screenshot, and send this prompt:
+
+```markdown
+Restyle my website so it takes some inspiration from this design.
+I have attached a screenshot of the hero.
+
+Keep my existing content.
+
+Add a short citation at the bottom crediting the theme and its author:
+[URL of the theme page]
+[Author information]
+```
+
+After that, you can ask for smaller changes, such as different colours or wording.
+
+### 4. Copy the HTML
+
+Switch from the preview to the code view. In Gemini, the **Code** button is at the top right of the canvas. Select all the HTML and copy it with `Ctrl/Cmd + C`.
+
+### 5. Put it online
+
+Follow the steps in [Put it online with GitHub Pages](#publish).
+
+### Optional: add a profile picture
+
+1. In your GitHub repository, click **Add file → Upload files**. Drag in your photo and click **Commit changes**.
+2. Click the uploaded image. Right-click it and choose **Copy image address**.
+
+![Copy image address](images/copy_image_address.jpg){width="440"}
+
+3. Send this prompt in your chat:
+
+```markdown
+Insert this image of me at the top of the page as a circular avatar.
+The image is at this address: [LINK TO YOUR IMAGE]
+```
+
+4. Copy the new HTML and update `index.html` on GitHub. Step 5 of [the publishing guide](#update) explains how.
+
+The image may not appear in the chat preview, because chat tools often block external images. It will appear on the live site.
+
+## Track B: paper explorer {#paper-explorer}
+
+A paper explorer is a single web page that explains one research paper in several ways. It can include a summary, interactive charts, live R code, a quiz, flashcards and slides. The idea comes from a Google experiment called *Learn Your Way*, which presents one text in several formats.
+
+### 1. Explore the example (5 min)
+
+[Open the example explorer →](paper_explorer_example.html){.btn .btn-primary target="_blank"}
+
+The example explains a paper about COVID-19 antibodies in Yaoundé. It has 12 features in 5 tabs.
+
+- The **Explore** tab has a summary of the paper, interactive charts, live R code and a simulation. In the charts, buttons switch between groups and between raw and adjusted values. In the R code, you can run the example code on the study data or write your own. In the simulation, sliders change values in the R code, and the estimate updates.
+- The **Learn** tab has three short quizzes and a set of flashcards. Each quiz unlocks after the previous one.
+- The **Watch & listen** tab has a video with an AI voice and a podcast with two voices. These features are harder to build.
+- The **Slides** tab has about 10 slides, which you can download as a PDF.
+- The **Data** tab lets you search, sort and download the study data. It also shows the citation and a QR code.
+
+Each feature has a **··· How to prompt this** button. The button shows a prompt template and the checks we ran. We built the example with Claude over many rounds of requests and corrections. The templates are a starting point, and they are not the exact prompts we used.
+
+The example also has a visual abstract. Leave that feature out today, because we will make visual abstracts in the [graphics exercise](graphics.qmd).
+
+### 2. Choose your paper
+
+Choose a paper that you know well. It can be a paper you wrote or a paper you could teach. Download the PDF. If you want live code or a data table, also download the data or the supplementary files.
+
+::: {.callout-important}
+Use published papers and public data only. Do not use unpublished manuscripts or participant data.
+:::
+
+### 3. Draft your prompt
+
+1. In the example explorer, open **1 · Paper summary → How to prompt this**. Copy the starter prompt and fill in `[FINDING]`.
+2. Choose 3 or 4 features. Paste their prompt lines under the starter prompt, and fill in any brackets.
+3. Attach the PDF and send the prompt. If you have the data, attach it too.
+
+You can use any LLM, such as ChatGPT, Claude or Gemini. A paid plan is best, because a free plan may run out of credits during the exercise.
+
+### 4. Refine the page (rest of the time)
+
+- Download the file and open it in your browser. The chat preview often blocks parts of the page.
+- Check each feature. The checks under each **How to prompt this** button can guide you. Compare every number with the paper.
+
+### 5. Put it online
+
+Follow the steps in [Put it online with GitHub Pages](#publish).
+
+### Share with your neighbours (last 10 min)
+
+Show your explorer to the people next to you, and discuss these questions.
+
+- Which feature worked best?
+- What problems did your checks find?
+- Would you share the explorer in its current state?
+
+## Put it online with GitHub Pages {#publish}
+
+GitHub is a platform for storing and sharing code. Its Pages feature hosts simple websites for free.
+
+::: {.callout-warning}
+A published page is public. Anyone with the link can see it, including its code. Never put API keys or passwords in it.
+:::
+
+### 1. Create a GitHub account
+
+Go to [github.com](https://github.com), click **Sign up**, and follow the steps. You only need to do this once.
+
+### 2. Make a new repository
+
+Click the **＋** icon at the top right, and then click **New repository**.
+
+![New repository button](images/new_repo.jpg){width="200"}
+
+Give the repository a name, such as `my-site` or `my-paper-explorer`. Set the visibility to **Public**. Leave the other settings as they are, and click **Create repository**.
+
+### 3. Add your HTML file
+
+Inside the new repository, click **creating a new file**.
+
+![Create new file](images/new_file.jpg){width="470"}
+
+Type `index.html` in the filename box. Use lowercase letters and no spaces.
+
+![](images/index_name.jpg){width="390"}
+
+Paste your HTML into the main box, where it says "Enter file contents here".
+
+![Paste HTML into the code box](images/paste_html.jpg){width="550"}
+
+Click **Commit changes** at the top right.
+
+### 4. Turn on GitHub Pages
+
+Click **Settings** at the top right of the repository page.
+
+![Settings button](images/settings_button.jpg){width="490"}
+
+Click **Pages** in the left sidebar. Under "Branch", change **None** to **main**, and click **Save**.
+
+![GitHub Pages settings](images/pages_button.jpg){width="500"}
+
+Wait about a minute. To see the progress, open the **Actions** tab and click **pages build and deployment**.
+
+![Actions tab](images/actions_and_build.jpg){width="360"}
+
+Your page is then live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`. The link also appears on the Pages settings page.
+
+### 5. Update your page later {#update}
+
+Copy the new HTML from your chat. Open `index.html` in your repository, and click the **edit** (✎) button at the top right.
+
+![Edit button](images/edit_button.jpg){width="550"}
+
+Delete all the existing code, paste in the new code, and click **Commit changes**. The live page updates after about a minute.
+
+There are other options. For a private test, you can open the downloaded HTML file in your browser. For a public link without GitHub, you can drag the file onto [Netlify Drop](https://app.netlify.com/drop).
+
+## Issues and limitations
+
+- The model will invent details about your paper or your CV. Build pages about things you already know, so that you can spot errors. Check every claim.
+- AI-generated pages tend to look alike. Start from a design made by a person, use real photos, and write the important text yourself.
+- Checking takes time, so plan for it. Only share a page that you are confident is correct.
+- A single HTML page cannot handle logins, saved data or forms that send you email. Some of these features need a service such as Netlify or a form provider.
+- A published page is public, and so is its source code.
+
+## Submit {#submit}
+
+Hand in these two things.
+
+1. Hand in the link to your live page. An example is `https://yourusername.github.io/my-site/`.
+2. Hand in your `index.html` file. You can download it from your GitHub repository.
+
+<div class="submit-box"></div>

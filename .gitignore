@@ -1,0 +1,22 @@
+# Instructor-only material: answer keys, reference data, notes. Never publish.
+instructor/
+
+# Slide sources stay local (in Dropbox); only the rendered PDFs are published.
+slides/*.pptx
+
+# Quarto / R
+/.quarto/
+*_files/
+.Rproj.user/
+.Rhistory
+.RData
+.Renviron
+
+# OS / editors
+.DS_Store
+~$*
+
+# Course map and research pipeline drafts
+overview/
+course-journey*/
+course-maps-*/

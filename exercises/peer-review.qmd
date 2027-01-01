@@ -1,0 +1,48 @@
+---
+title: "Peer review of AI work"
+subtitle: "Exercise 6"
+---
+
+**Learning outcomes.** By the end of this exercise, you will be able to:
+
+- Audit an AI-assisted artifact under six headings.
+- Propose safeguards for the problems you find.
+
+<p class="cheat-link"><a href="../cheatsheets/peer-review.html">Open the cheat sheet</a></p>
+
+You will hand in your audit of a partner's artifact. The audit includes the fixes you propose.
+
+During the course you made up to four things. These are a website or paper explorer, the Figure 2 reproduction, the VAERS extraction, and a visual abstract.
+
+## 1. Choose an artifact and swap (5 min)
+
+Choose the artifact that you would most like feedback on. Pair up with a partner and swap artifacts.
+
+## 2. Audit (25 min)
+
+Review your partner's artifact under each heading in the table. Look for specific problems.
+
+| Heading | What to check |
+|---|---|
+| **Accuracy** | Check that the numbers, dates, citations, labels and confidence intervals match the source. |
+| **Hidden decisions** | Find places where the AI chose a category boundary, a reference level, a rule for missing data or some wording without asking. |
+| **Reproducibility** | Check whether someone else could rerun the work from the files, prompts, model version and Git history. |
+| **Privacy** | Check whether the workflow would expose identifiers, API keys or restricted data if someone used it on a real study. |
+| **Fragility** | Look for answers that change between runs, edge cases that nobody tested, broken links, and generic AI-generated design or text. |
+| **Disclosure** | Check that the artifact says which tool and model were used, what they did, and what a person checked. |
+
+## 3. Propose fixes (20 min)
+
+Discuss what you found with your partner. For each problem, agree on one or two safeguards that would have caught it or prevented it. Write these safeguards down. This is what you hand in.
+
+## 4. Group discussion (40 min)
+
+We will discuss these questions as a group.
+
+- Which AI mistakes were the hardest to spot?
+- Which check gave the most benefit for the least effort?
+- Which workflow will you use in your own work, and which safeguard will you use with it?
+
+## Submit {#submit}
+
+<div class="submit-box"></div>

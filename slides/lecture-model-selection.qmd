@@ -1,0 +1,15 @@
+---
+title: "Model selection"
+toc: false
+---
+
+## Slides
+
+<div class="deck-wrap"><iframe class="deck-full" src="lecture-model-selection.pdf"></iframe>
+<div class="deck-btns"><button type="button" onclick="this.closest('.deck-wrap').querySelector('iframe').requestFullscreen()">⛶ Full screen</button><a href="lecture-model-selection.pdf" download>⤓ Download PDF</a></div></div>
+
+## Cheat sheet
+
+Fill in the blanks to review the main points. You can print the sheet or save it as a PDF.
+
+<p class="cheat-link"><a href="../cheatsheets/model-choice.html">Open the cheat sheet</a></p>

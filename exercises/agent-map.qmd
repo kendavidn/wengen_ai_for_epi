@@ -1,0 +1,44 @@
+---
+title: "Agentic analysis 1: data visualization"
+subtitle: "Exercise 2"
+---
+
+**Learning outcomes.** By the end of this exercise, you will be able to:
+
+- Describe how a coding agent differs from a chat tool.
+- Use a coding agent in Positron to reproduce a choropleth map.
+- Check the agent's output and list the decisions it made.
+
+<p class="cheat-link"><a href="../cheatsheets/agent-map.html">Open the cheat sheet</a></p>
+
+<details class="deck"><summary>Intro to this exercise <a href="../slides/exercise-2-agentic-analysis-intro.pdf">pdf ↗</a></summary><iframe src="../slides/exercise-2-agentic-analysis-intro.pdf" loading="lazy"></iframe></details>
+
+This exercise uses data from [Nwosu, Fokam *et al.* (2021), *Nature Communications* 12:5851](https://www.nature.com/articles/s41467-021-25946-0). The study was a household survey of 971 residents of Cité Verte, in Yaoundé, in late 2020.
+
+You will use a coding agent in Positron to reproduce one panel of a figure. Panel c of Figure 1 is a map of Cité Verte. It shows the IgG seroprevalence in each health area.
+
+![](images/fig1.jpg){fig-alt="Figure 1 of the Yaoundé serosurvey paper, including Panel c showing a choropleth map of Cité Verte health areas."}
+
+1. Download [yaounde_covid_en.zip](../downloads/yaounde_covid_en.zip) and [cite_verte_health_areas.zip](../downloads/cite_verte_health_areas.zip). Unzip both files into a new, empty folder.
+2. Open the folder in Positron with `File → Open Folder…`. Then open the chat panel of your coding agent.
+3. Paste this prompt into the agent's chat panel.
+
+    ```
+    This folder contains survey data from a household serosurvey in Cité Verte,
+    Yaoundé (yaounde_covid_en) and a shapefile of the health areas
+    (cite_verte_health_areas).
+
+    1. Explore the files and tell me what each one contains. Do not write any
+       analysis code yet.
+    2. Then write an R script that makes a choropleth map of the crude IgG
+       seroprevalence in each health area. Show the percentage and the number
+       of people tested in each area as labels.
+    3. Use ggplot2 and sf. Save the map as map_igg.png.
+    4. Before you finish, list every decision you made about the data, such as
+       how you matched the area names or handled missing results.
+    ```
+4. Look at the map that the agent produces. Check that the neighbourhood names match the shapefile. Check that the percentages are plausible. Note any decisions that the agent made without asking you.
+
+## Submit {#submit}
+
+<div class="submit-box"></div>

@@ -1,0 +1,9 @@
+---
+title: "Introduction"
+toc: false
+---
+
+## Slides
+
+<div class="deck-wrap"><iframe class="deck-full" src="lecture-introduction.pdf"></iframe>
+<div class="deck-btns"><button type="button" onclick="this.closest('.deck-wrap').querySelector('iframe').requestFullscreen()">⛶ Full screen</button><a href="lecture-introduction.pdf" download>⤓ Download PDF</a></div></div>

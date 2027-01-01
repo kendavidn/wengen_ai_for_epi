@@ -1,0 +1,68 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+    - "!instructor/"
+  resources:
+    - cheatsheets/*.html
+    - slides/*.pdf
+    - downloads/*.zip
+    - exercises/paper_explorer_example.html
+    - .nojekyll
+
+website:
+  title: "GenAI for Epidemiology Researchers"
+  site-url: https://kendavidn.github.io/wengen_ai_for_epi/
+  search: false
+  sidebar:
+    style: docked
+    title: "❄ GenAI for Epidemiology Researchers"
+    collapse-level: 3
+    contents:
+      - text: Home
+        href: index.qmd
+      - text: Setup
+        href: setup.qmd
+      - section: "Thursday AM"
+        contents:
+          - text: "Introduction"
+            href: slides/lecture-introduction.qmd
+          - text: "Research websites"
+            href: exercises/websites.qmd
+          - text: "Language model history"
+            href: slides/lecture-language-model-history.qmd
+          - text: "Agentic analysis 1: data visualization"
+            href: exercises/agent-map.qmd
+      - section: "Thursday PM"
+        contents:
+          - text: "Agentic analysis 2: regression"
+            href: exercises/reproduction.qmd
+          - text: "Trust and privacy"
+            href: slides/lecture-trust-and-privacy.qmd
+      - section: "Friday AM"
+        contents:
+          - text: "Writing and literature (Matthias Egger)"
+            href: slides/lecture-writing-and-literature.qmd
+      - section: "Friday PM"
+        contents:
+          - text: "Extraction from case reports"
+            href: exercises/extraction.qmd
+      - section: "Saturday AM"
+        contents:
+          - text: "Model selection"
+            href: slides/lecture-model-selection.qmd
+          - text: "Generative AI vector and raster figures"
+            href: exercises/graphics.qmd
+      - section: "Saturday PM"
+        contents:
+          - text: "Peer review of AI work"
+            href: exercises/peer-review.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: style.css
+    toc: true
+    code-copy: true
+    link-external-newwindow: true

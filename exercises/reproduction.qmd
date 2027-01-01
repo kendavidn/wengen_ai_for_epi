@@ -1,0 +1,257 @@
+---
+title: "Agentic analysis 2: regression"
+subtitle: "Exercise 3"
+---
+
+**Learning outcomes.** By the end of this exercise, you will be able to:
+
+- Set up an analysis project with Git and an AGENTS.md file.
+- Reproduce a published logistic regression with a coding agent.
+- Check the agent's work with a second model and a calculation by hand.
+- Describe the main privacy risks of using agents on health data.
+
+<p class="cheat-link"><a href="../cheatsheets/reproduction.html">Open the cheat sheet</a></p>
+
+You will hand in your project folders with their Git history, the rendered notebooks, and a short written review.
+
+This exercise uses data from one paper: [Nwosu, Fokam *et al.* (2021). SARS-CoV-2 antibody seroprevalence and associated risk factors in an urban district in Cameroon. *Nature Communications* 12:5851](https://www.nature.com/articles/s41467-021-25946-0). The study was a household survey of 971 residents of Cité Verte, in Yaoundé, in late 2020. It tested for IgG antibodies, which show past infection, and IgM antibodies, which show recent infection.
+
+![The photo on the left shows the Yaoundé survey team. The photo on the right shows an antibody test.](images/yao_survey_team.jpg){fig-alt="Survey team members in high-visibility vests and face masks, and a team member administering a finger-prick antibody test."}
+
+## Working with agents (15 min) {#pre-brief}
+
+These practices make an agent's work on a research analysis easier to check.
+
+- **`AGENTS.md`** is a short file of instructions. The agent reads it at the start of every session.
+- **Git** records every change to every file. You can see what the agent changed, and you can undo it.
+- **An auditable Quarto notebook** prints the number of rows after each step. It uses `stopifnot()` to stop when an assumption is wrong, and it ends with a table of the decisions made.
+- **The effort level** controls how much the model reasons before it answers. Use a higher level for planning and statistical modelling. Use a lower level for small formatting changes.
+- **Modes** control what the agent may do without asking you. In plan mode, it only proposes changes. In other modes, it asks before each edit, or it runs commands on its own. Never approve a command that deletes files unless you understand it.
+- **Forking and editing earlier messages** let you go back when an agent makes a wrong turn. Edit an earlier message, or start a new branch from it. This works better than adding corrections at the end of a long conversation.
+
+## Reproduce Figure 2 with an agent {#figure-2}
+
+In this exercise, you will reproduce the regression analysis in Figure 2. You will work as you would on a real project, with a clean folder, a file of instructions for the agent, Git, two models and your own checks.
+
+Figure 2 is a table of risk factors for IgG seropositivity. It shows univariate and multivariable odds ratios from logistic regression models with household random intercepts. You will direct a coding agent to reproduce this table from the raw data. You will then check the agent's work in three ways, by comparing it with the paper, with the work of a second model, and with code that you write yourself.
+
+**Learning objectives**
+
+- You can set up a project folder, an `AGENTS.md` file and Git so that an agent can work safely.
+- You can ask an agent for a plan first, and then for an auditable notebook.
+- You can check an agent's output with a second model, with checks by hand and with a decision log.
+- You can write a review of an analysis that an AI agent carried out.
+
+The figure below comes from [Nwosu *et al.*, *Nature Communications*, 2021](https://www.nature.com/articles/s41467-021-25946-0), under a CC BY 4.0 licence.
+
+![](images/fig2.jpg){fig-alt="Figure 2 of the paper: a table of risk factors (sex, age, BMI group, contact with an international traveller, contact with a COVID case, household size) with n, number positive, percent positive, univariate and multivariate odds ratios with 95% confidence intervals, and a forest plot."}
+
+The legend of the figure in the paper reads as follows.
+
+> n = 966. Based on logistic models with household random intercepts. Box-whisker plot indicates odds ratio and 95% confidence interval. Asterisks indicate significance at a 0.05 alpha level. Five individuals were dropped due to missing covariables. Recent contact indicates contact since March 1, 2020. Variables not significant at a 0.30 alpha level, and not controlled for in the multivariable regression: presence of comorbidities, breadwinner status, adherence to social distancing rules, household neighbourhood and presence of children in the household.
+
+::: {.callout-important}
+### Do not give the agent the published figure
+In this exercise, you are in the position of the original analyst. The analyst had the raw data and a plan, but no figure. Give the agent the brief, which contains the legend and the methods. Do not give it the image or the paper.
+:::
+
+### Part A · Set up the project (15 min)
+
+1. Download the [starter project](../downloads/fig2_starter.zip). Unzip it into a folder where you keep your work. Do not leave it in your Downloads folder.
+
+2. In Positron, click `File → Open Folder…` and choose the `fig2_starter` folder.
+
+3. Read `AGENTS.md`. This file is like a README for agents. The agent reads its instructions at the start of every session. A good `AGENTS.md` is short and specific. It lists firm rules, folder conventions and ways to check the work. Add one rule of your own. For example, you can set a plotting style, or you can ask the agent to explain each model in one plain sentence.
+
+   ::: {.callout-note collapse="true"}
+   ## Does my agent read AGENTS.md?
+   Codex, Cursor, GitHub Copilot and most other agents read `AGENTS.md` automatically. Claude Code reads a file called `CLAUDE.md` instead. If your agent does not read `AGENTS.md`, create a `CLAUDE.md` file that contains the single line `@AGENTS.md`. If you are unsure, start your first prompt with "Read AGENTS.md first."
+   :::
+
+4. Start Git. Open the terminal in Positron with `Terminal → New Terminal`, and run these commands:
+
+   ```bash
+   git init
+   git add .
+   git commit -m "Starter project"
+   ```
+
+   If Git asks who you are, first run `git config --global user.name "Your Name"` and `git config --global user.email "you@example.org"`.
+
+   Git lets you undo changes, and it records what the agent changed. You can see each step in the **Source Control** panel on the left.
+
+### Part B · Plan, then analyse (45 min)
+
+Open the chat panel of your agent in Positron.
+
+#### 1. Ask for a plan first
+
+```markdown
+Read AGENTS.md and notes/figure2_brief.md, and look at the data in data/raw/.
+
+Before writing any code, give me a short plan:
+- which variables you will use and exactly how you will define each category
+- how you will handle missing values
+- the models you will fit
+- anything in the brief that is ambiguous or that the data can't support
+
+Don't write any code yet.
+```
+
+Read the plan. Correct anything you disagree with, and answer the agent's questions. Most of the hidden decisions in an analysis are made at this stage.
+
+#### 2. Then ask for the analysis
+
+```markdown
+Now carry out the plan in a Quarto notebook, analysis.qmd:
+
+1. A table with one row per category: n, number IgG positive, % positive.
+2. Univariate and multivariable odds ratios with 95% CIs from logistic
+   regression models with household random intercepts.
+3. A forest plot of the multivariable odds ratios.
+4. Row counts after each step, stopifnot() checks, and a decision log
+   table at the end.
+
+Render the notebook to HTML, read the output, fix any problems,
+then commit with git.
+```
+
+Let the agent work, and watch the commands it runs. If it goes in the wrong direction, stop it and give it new instructions.
+
+#### 3. Review the notebook
+
+Open `analysis.html` in your browser. You do not need to read every line of code. Look at the row counts, the checks and the decision log.
+
+### Part C · Check the work (45 min)
+
+#### 1. Compare with the published figure
+
+Put the agent's table next to Figure 2. Fill in the table in `review.md` for at least three rows. Note where the numbers differ, and try to find out why.
+
+#### 2. Rerun with a second model
+
+The second run must not see the work of the first run. Follow these steps.
+
+1. Unzip the starter project again, and rename the new folder `fig2_run2`.
+2. Open a new Positron window with `File → New Window`, and open the new folder in it. Run the three Git commands from Part A.
+3. Start a new session with a different model. You can use a different agent, or a different model in the same agent. Give it the same two prompts.
+
+Then compare the main odds ratios from the two runs. Use the review table in your first folder. Models do not always give the same answer. If both runs agree, you can be more confident. If they differ, look more closely.
+
+#### 3. Check by hand, without AI
+
+Open `spot_check.R` and fill in the blanks yourself.
+
+- Count n and the number of positives for one row of the figure.
+- Fit one univariate model with `glmer()`, and compare its odds ratio with the agent's result.
+
+Close the chat panel of the agent while you do this. If you need help with the syntax, ask a neighbour instead of the agent.
+
+### Part D · Write your review (15 min)
+
+Complete `review.md` in your own words. Then commit everything with these commands:
+
+```bash
+git add .
+git commit -m "Review and spot-checks"
+```
+
+### Optional challenges
+
+- Plant a known answer. Ask the agent to simulate a dataset with the same columns, in which the true odds ratio for the 65+ group is 2.0. Then ask it to run the same analysis on the simulated data. Check whether the analysis finds an odds ratio close to 2.0.
+- Try a synthetic-data workflow. Imagine that the data are confidential. Share only the output of `colnames()` and `summary()` with the agent. Ask it to write code that works on fake rows, and then run that code yourself on the real data.
+- Ask the agent for a cleaner forest plot, or for a version of the figure for a slide.
+
+## Issues and limitations
+
+We will compare your results with the published figure together. Please bring your review table. We will discuss these questions.
+
+- Where did the runs disagree with the paper and with each other? Which result was correct?
+- Which decisions did the agent make on its own? Examples are category boundaries, the handling of missing values and reference levels.
+- What would you need to check before you put this analysis in a paper?
+
+These questions lead to two main issues with AI agents in research. The first issue is trust, which means knowing whether the output is correct. The second issue is privacy, because most health data cannot be uploaded to an AI service. The [next section](#trust-privacy) covers both issues.
+
+## After the exercise: trust and privacy {#trust-privacy}
+
+### Checking agent work
+
+| Check | How to do it |
+|---|---|
+| 🔁 **Rerun** | Models do not always give the same answer. Run the same prompt twice. |
+| 👥 **Compare models** | Ask two or three models. Look more closely where they disagree. |
+| 📊 **Keep it simple and visual** | Wrong numbers are easier to see in simple tables and figures than in complex model output. |
+| 🔎 **Check by hand** | Calculate one number again in a different way. |
+| 📓 **Ask for an audit trail** | Ask for a notebook with row counts, checks and a decision log, and not only a plot. |
+| 🎯 **Plant a known answer** | Simulate data with a result that you choose. Check that the agent finds that result. |
+| 💪 **Use stronger models** | The most capable current models make far fewer mistakes than free or older models. |
+| 🧭 **Practise** | With practice, you learn where models fail and what you need to check. The higher the stakes, the more closely you should check. |
+
+The [trust and privacy webinar site](https://the-graph-courses.github.io/trust_and_privacy_webinar/) has an example of an auditable notebook. The notebook includes checks, a decision log and a check by hand.
+
+You can add this prompt to any request for an analysis:
+
+```markdown
+Work in a Quarto notebook. Print row counts after each step.
+Add checks that stop the script if an assumption is wrong.
+Log every cleaning or analysis decision in a table at the end.
+```
+
+### Privacy risks
+
+AI providers do not show your chats to other users. However, your data are stored on the provider's servers. Hackers, leaks and court orders can expose data stored there. On free plans, the provider may also use your data to train future models.
+
+Follow these three steps for anything you share online.
+
+- Check the platform. Use platforms that your institution has approved, and read their terms on storage and training. You can ask an AI tool to summarise the terms.
+- Clean the data. Remove names, IDs and dates, and share only what the task needs.
+- Clear your history. Opt out of training, use temporary chats, and delete what you no longer need.
+
+There are two options when data must not leave your computer.
+
+- You can use synthetic data. You share only the structure of the data, and you run the AI's code on the real data on your own computer. The steps are below.
+- You can use a local model. Local models are open models that run without an internet connection. They are slower and less capable than cloud models.
+
+Organisations have further options. These include data processing agreements, APIs with zero data retention, data storage in the EU or Switzerland, and open models hosted on their own servers. Ask your IT or data protection office which options are already approved.
+
+Positron extensions have the same permissions as your user account. Positron is built on the same base as VS Code, and its extensions run on your computer with full access to your files. A coding agent may ask for your approval before it acts. This approval is a feature of the agent, and the operating system does not enforce it. Install only extensions that you trust. Keep sensitive data outside the folders that you open with tools you do not trust.
+
+### Synthetic data
+
+First, run this code in R on your own computer:
+
+```r
+to_share <- my_data |>
+  select(sex, age, result) |>                       # only the columns you need
+  mutate(across(where(is.character), factor))
+
+summary(to_share)   # only this output is shared
+```
+
+Then send this prompt:
+
+```markdown
+Write R code that generates a synthetic dataset matching this summary.
+Don't reproduce individuals.
+[PASTE THE SUMMARY OUTPUT]
+```
+
+Build the analysis on the fake data. Then download the script and run it on the real data on your own computer.
+
+::: {.callout-warning}
+### Common mistakes
+- Remove ID columns first. If you summarise an ID column as a factor, the output shows real IDs.
+- Convert text columns to factors. The `summary()` of a text column does not show its categories.
+- The synthetic data do not keep the correlations between columns. Use the fake data to get the code right, and not to get the answer.
+- If you get an error, share the error message. Never share the data.
+:::
+
+## Submit {#submit}
+
+Hand in these three things.
+
+1. Hand in both project folders in one zip file. Include the hidden `.git` folders.
+2. Hand in the rendered notebook, `analysis.html`, from each run.
+3. Hand in your review, `review.md`. You can also hand it in as a PDF.
+
+<div class="submit-box"></div>
